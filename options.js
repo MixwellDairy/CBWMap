@@ -41,12 +41,23 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function saveSettings(callback) {
+  const walkVal = parseFloat(document.getElementById("walkSpeed").value);
+  const bikeVal = parseFloat(document.getElementById("bikeSpeed").value);
+  const uphillVal = parseFloat(document.getElementById("uphillFactor").value);
+  const downhillVal = parseFloat(document.getElementById("downhillFactor").value);
+  const coldVal = parseFloat(document.getElementById("coldFactor").value);
+
+  if (isNaN(walkVal) || isNaN(bikeVal)) {
+    alert("Please enter valid numbers for walking and biking speeds.");
+    return;
+  }
+
   const settings = {
-    [STORAGE_KEYS.WALK_SPEED]: parseFloat(document.getElementById("walkSpeed").value),
-    [STORAGE_KEYS.BIKE_SPEED]: parseFloat(document.getElementById("bikeSpeed").value),
-    [STORAGE_KEYS.UPHILL_FACTOR]: parseFloat(document.getElementById("uphillFactor").value),
-    [STORAGE_KEYS.DOWNHILL_FACTOR]: parseFloat(document.getElementById("downhillFactor").value),
-    [STORAGE_KEYS.COLD_FACTOR]: parseFloat(document.getElementById("coldFactor").value),
+    [STORAGE_KEYS.WALK_SPEED]: walkVal,
+    [STORAGE_KEYS.BIKE_SPEED]: bikeVal,
+    [STORAGE_KEYS.UPHILL_FACTOR]: isNaN(uphillVal) ? 20 : uphillVal,
+    [STORAGE_KEYS.DOWNHILL_FACTOR]: isNaN(downhillVal) ? 15 : downhillVal,
+    [STORAGE_KEYS.COLD_FACTOR]: isNaN(coldVal) ? 10 : coldVal,
     [STORAGE_KEYS.HAS_DATA]: true,
   };
   chrome.storage.local.set(settings, callback);
