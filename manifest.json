@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "CBWMap (CustomBike&WalkMap)",
+  "version": "1.0",
+  "description": "Personalized walking and biking times on Google Maps based on your health data.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.google.com/maps/*",
+    "https://api.weather.gov/*",
+    "https://api.open-elevation.com/*"
+  ],
+  "action": {
+    "default_title": "CBWMap Settings"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/maps/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

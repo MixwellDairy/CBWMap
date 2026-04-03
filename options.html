@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CBWMap Settings</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 20px; line-height: 1.5; background-color: #f9f9f9; }
+    .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    h1 { margin-top: 0; color: #1a73e8; }
+    .section { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+    label { display: block; font-weight: bold; margin-bottom: 8px; }
+    input[type="number"], input[type="text"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    .row { display: flex; gap: 15px; margin-bottom: 10px; }
+    .row > div { flex: 1; }
+    button { background-color: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: 500; }
+    button:hover { background-color: #1557b0; }
+    .import-btn { background-color: #34a853; }
+    .import-btn:hover { background-color: #2e8b44; }
+    .progress-container { margin-top: 10px; display: none; }
+    .progress-bar { height: 10px; background-color: #e0e0e0; border-radius: 5px; overflow: hidden; }
+    .progress-fill { height: 100%; background-color: #34a853; width: 0%; transition: width 0.3s; }
+    #status { margin-top: 10px; font-weight: bold; }
+    .help-text { font-size: 0.9em; color: #666; margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CBWMap Settings</h1>
+
+    <div class="section">
+      <h3>Manual Speed Settings</h3>
+      <div class="row">
+        <div>
+          <label>Base Walking (km/h)</label>
+          <input type="number" id="walkSpeed" step="0.1" value="5.0">
+        </div>
+        <div>
+          <label>Base Biking (km/h)</label>
+          <input type="number" id="bikeSpeed" step="0.1" value="15.0">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Uphill Slowdown (%)</label>
+          <input type="number" id="uphillFactor" step="1" value="20">
+          <div class="help-text">Speed reduction for steep inclines</div>
+        </div>
+        <div>
+          <label>Downhill Speedup (%)</label>
+          <input type="number" id="downhillFactor" step="1" value="15">
+          <div class="help-text">Speed increase for steep declines</div>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Cold Weather Mod (%)</label>
+          <input type="number" id="coldFactor" step="1" value="10">
+          <div class="help-text">Speed reduction when below 10°C (50°F)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Import Apple Health Data</h3>
+      <p class="help-text">Upload your <code>export.xml</code> file here to automatically calculate your speeds based on actual workouts.</p>
+      <input type="file" id="healthFile" accept=".xml">
+      <button class="import-btn" id="importBtn" style="margin-top: 10px;">Process Workouts</button>
+
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="progressText">0% processed</div>
+      </div>
+    </div>
+
+    <button id="saveBtn">Save Settings</button>
+    <div id="status"></div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
