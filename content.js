@@ -1,5 +1,7 @@
 // CBWMap Content Script
 
+console.log("CBWMap: Content script loaded");
+
 let userSettings = {};
 
 // Load settings on startup
@@ -24,23 +26,33 @@ const observer = new MutationObserver((mutations) => {
 
 observer.observe(document.body, { childList: true, subtree: true });
 
+// Initial check
+if (window.location.href.includes("/dir/")) {
+  processDirections();
+}
+
 async function processDirections() {
+  console.log("CBWMap: Processing directions...");
   // Find Google Maps ETA elements
   // Note: These selectors are fragile and depend on Google's current HTML structure
-  // Usually, ETAs in the side panel are in elements with specific classes or data attributes
-  const etaElements = document.querySelectorAll('.fontHeadlineSmall, .section-directions-trip-duration');
 
-  // Also look for the "main" ETA in the summary
-  const routeOptions = document.querySelectorAll('[id^="section-directions-trip-"]');
+  // Try to find route options.
+  // Common selectors: [data-trip-index], [id^="section-directions-trip-"], .ext-directions-pane
+  let routeOptions = document.querySelectorAll('[id^="section-directions-trip-"], [data-trip-index], .section-directions-trip');
+
+  if (routeOptions.length === 0) {
+      // Fallback for newer/different UI
+      routeOptions = document.querySelectorAll('div[role="region"][aria-label^="Directions"] div[jsaction*="click"]');
+  }
 
   for (let option of routeOptions) {
     if (option.dataset.cbwProcessed) continue;
     option.dataset.cbwProcessed = "true";
 
-    const distanceElement = option.querySelector('.section-directions-trip-distance, .fontBodyMedium span:last-child');
+    const distanceElement = option.querySelector('.section-directions-trip-distance, .fontBodyMedium span:last-child, [aria-label*="km"], [aria-label*="miles"]');
     if (!distanceElement) continue;
 
-    const distanceText = distanceElement.textContent;
+    const distanceText = distanceElement.textContent || distanceElement.getAttribute('aria-label');
     const distanceKm = parseDistance(distanceText);
     const travelMode = detectTravelMode();
 
